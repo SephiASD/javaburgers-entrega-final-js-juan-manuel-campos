@@ -203,7 +203,7 @@ function validarDatosFormulario() {
     
     let esValido = true;
 
-    const regexLetras = /^[a-zA-ZáéíóúÁÉÍÓÚñÑ\s\d\.\-]+$/; // Permite letras y variantes para nombres/localidades
+    const regexLetras = /^[a-zA-ZáéíóúÁÉÍÓÚñÑ\s\d\.\-]+$/;
     const regexSoloLetras = /^[a-zA-ZáéíóúÁÉÍÓÚñÑ\s]+$/;
 
     if (!regexSoloLetras.test(nombre)) {
