@@ -85,7 +85,6 @@ function actualizarInterfazUsuario() {
     montoTotalHTML.innerText = totalAcumulado;
 }
 
-
 btnComprar.onclick = () => {
     if (carrito.length === 0) {
         Swal.fire("Carrito vacío", "Debes agregar al menos una hamburguesa para comprar.", "warning");
@@ -249,6 +248,39 @@ function validarDatosFormulario() {
     return esValido;
 }
 
+function generarContenidoRecibo(orden) {
+    let itemsHTML = "";
+    orden.items.forEach(item => {
+        itemsHTML += `
+            <div style="display: flex; justify-content: space-between; font-size: 0.85rem; margin-bottom: 5px; border-bottom: 1px dashed #3a4263; padding-bottom: 4px;">
+                <span>${item.nombre} (x${item.cantidad})</span>
+                <span style="font-weight: bold;">$${item.precio * item.cantidad}</span>
+            </div>
+        `;
+    });
+
+    return `
+        <div style="text-align: left; color: #ffffff; font-family: 'Segoe UI', sans-serif; font-size: 0.9rem;">
+            <p style="margin-bottom: 6px;"><strong>Nro. Orden:</strong> <span style="color: var(--accent-color); font-weight: bold;">${orden.idOrden}</span></p>
+            <p style="margin-bottom: 6px;"><strong>Fecha:</strong> ${orden.fecha}</p>
+            <hr style="border: 0; border-top: 1px dashed #3a4263; margin: 10px 0;">
+            <p style="margin-bottom: 4px;"><strong>Cliente:</strong> ${orden.cliente.nombre}</p>
+            <p style="margin-bottom: 4px;"><strong>📞 Teléfono:</strong> ${orden.cliente.telefono}</p>
+            <p style="margin-bottom: 4px;"><strong>📍 Envío:</strong> ${orden.cliente.direccion}</p>
+            <p style="margin-bottom: 12px;"><strong>💳 Pago:</strong> ${orden.cliente.pago}</p>
+            
+            <div style="background-color: #1a1d2e; padding: 12px; border-radius: 6px; border: 1px solid #3a4263; margin-top: 10px;">
+                <h4 style="margin-bottom: 8px; color: var(--accent-color); font-size: 0.90rem;">Productos:</h4>
+                ${itemsHTML}
+                <div style="display: flex; justify-content: space-between; margin-top: 10px; font-weight: bold; font-size: 1.05rem; color: var(--success-color);">
+                    <span>TOTAL:</span>
+                    <span>$${orden.total}</span>
+                </div>
+            </div>
+        </div>
+    `;
+}
+
 function procesarOrdenDeCompra() {
     const nombreCliente = document.getElementById("checkout-nombre").value;
     const telefonoCliente = document.getElementById("checkout-telefono").value;
@@ -287,11 +319,13 @@ function procesarOrdenDeCompra() {
     
     mostrarHistorialOrdenesHTML();
     
-    Swal.fire(
-        '¡Pedido Confirmado!',
-        `¡Gracias ${nuevaOrden.cliente.nombre}! Tu orden ${nuevaOrden.idOrden} ya ingresó a la cocina.`,
-        'success'
-    );
+    Swal.fire({
+        title: '🎉 ¡Pedido Confirmado!',
+        html: generarContenidoRecibo(nuevaOrden),
+        background: '#161925',
+        confirmButtonColor: '#ff9f1c',
+        confirmButtonText: '¡Excelente, a esperar la Burger! 🍔'
+    });
 }
 
 function mostrarHistorialOrdenesHTML() {
@@ -305,37 +339,37 @@ function mostrarHistorialOrdenesHTML() {
     comprobanteContenedor.innerHTML = `<h3 class="historial-titulo">🧾 Historial de Pedidos y Resúmenes</h3>`;
 
     historial.slice().reverse().forEach(orden => {
-        let itemsHTML = "";
-        orden.items.forEach(item => {
-            itemsHTML += `
-                <div class="ticket-item-linea">
-                    <span>${item.nombre} (x${item.cantidad})</span>
-                    <span>$${item.precio * item.cantidad}</span>
-                </div>
-            `;
-        });
-
         const ticketCard = document.createElement("div");
         ticketCard.classList.add("ticket-compra");
+        
         ticketCard.innerHTML = `
             <div class="ticket-header">
                 <h3>Pedido: ${orden.idOrden}</h3>
-                <button class="btn-cancelar-orden">Cancelar Pedido</button>
+                <span style="font-size: 0.75rem; color: var(--text-muted);">${orden.fecha}</span>
             </div>
-            <p><strong>Fecha:</strong> ${orden.fecha}</p>
-            <p><strong>Cliente:</strong> ${orden.cliente.nombre} | 📞 ${orden.cliente.telefono}</p>
-            <p><strong>Envío:</strong> ${orden.cliente.direccion}</p>
-            <p><strong>Pago:</strong> ${orden.cliente.pago}</p>
-            <div class="ticket-items">
-                ${itemsHTML}
-            </div>
-            <div class="ticket-item-linea" style="font-weight: bold; color: var(--accent-color);">
+            <p><strong>Cliente:</strong> ${orden.cliente.nombre}</p>
+            <div class="ticket-item-linea" style="font-weight: bold; color: var(--accent-color); margin-top: 5px;">
                 <span>Total:</span>
                 <span>$${orden.total}</span>
+            </div>
+            <div class="ticket-acciones-historial">
+                <button class="btn-ver-recibo">📄 Ver Recibo</button>
+                <button class="btn-cancelar-orden">Cancelar Pedido</button>
             </div>
         `;
 
         comprobanteContenedor.appendChild(ticketCard);
+        
+        ticketCard.querySelector(".btn-ver-recibo").onclick = () => {
+            Swal.fire({
+                title: '🧾 Recibo de Compra',
+                html: generarContenidoRecibo(orden),
+                background: '#161925',
+                confirmButtonColor: '#ff9f1c',
+                confirmButtonText: 'Cerrar'
+            });
+        };
+
         ticketCard.querySelector(".btn-cancelar-orden").onclick = () => confirmarCancelacionOrden(orden.idOrden);
     });
 }
