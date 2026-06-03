@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JAVABURGERS - Simulador de Pedidos</title>
+    <link rel="icon" href="favicon.ico">
+    <link rel="stylesheet" href="./css/styles.css">
+    
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    
+    <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/toastify-js/src/toastify.min.css">
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/toastify-js"></script>
+    
+    <script defer src="./js/carrito.js"></script>
+    <script defer src="./js/main.js"></script>
+</head>
+<body>
+
+    <header>
+        <h1>🍔 JAVABURGERS</h1>
+        <div class="carrito-icono">
+            <span>🛒 Mi Pedido: $<span id="total-carrito-nav">0</span></span>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="menu-seccion">
+            <h2>Nuestro Menú</h2>
+            <div id="cards-container" class="grid-productos"></div>
+        </section>
+
+        <section class="carrito-seccion">
+            
+            <div id="carrito-bloque-activo">
+                <h2>Tu Pedido</h2>
+                <div id="carrito-contenedor"></div>
+                <div class="carrito-totales">
+                    <p>Total a pagar: <strong>$<span id="monto-total">0</span></strong></p>
+                    <div class="acciones-carrito">
+                        <button id="btn-vaciar" class="btn-secundario">Vaciar Carrito</button>
+                        <button id="btn-comprar" class="btn-primario">Finalizar Compra</button>
+                    </div>
+                </div>
+            </div>
+
+            <div id="checkout-contenedor" class="oculto"></div>
+            
+            <div id="comprobante-contenedor"></div>
+            
+        </section>
+    </main>
+
+    <footer>
+        <p>© 2026 JAVABURGERS - Código Limpio, Hamburguesas Reales.</p>
+    </footer>
+
+</body>
+</html>

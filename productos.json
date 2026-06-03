@@ -1,0 +1,86 @@
+[
+  {
+    "id": 1,
+    "nombre": "Java Burger",
+    "descripcion": "Medallón de carne premium, queso cheddar, bacon crocante y salsa secreta JS.",
+    "precio": 4500,
+    "imagen": "./assets/img/javaburger.jpg"
+  },
+  {
+    "id": 2,
+    "nombre": "Git Chicken",
+    "descripcion": "Pollo crujiente súper tierno, lechuga, tomate fresco y mayonesa alioli.",
+    "precio": 4200,
+    "imagen": "./assets/img/gitchicken.jpg"
+  },
+  {
+    "id": 3,
+    "nombre": "Callback Veggie",
+    "descripcion": "Medallón de lentejas y avena, queso danbo, palta fresca y rúcula.",
+    "precio": 4000,
+    "imagen": "./assets/img/callbackveggie.jpg"
+  },
+  {
+    "id": 4,
+    "nombre": "Combo Full Stack",
+    "descripcion": "Doble carne, doble cheddar, doble bacon, papas fritas medianas y bebida a elección.",
+    "precio": 6500,
+    "imagen": "./assets/img/combofullstack.jpg"
+  },
+  {
+    "id": 5,
+    "nombre": "Stack Overflow Burger",
+    "descripcion": "Triple medallón de carne, triple cheddar, triple bacon y un huevo frito para romper el sistema.",
+    "precio": 5800,
+    "imagen": "./assets/img/stackoverflow.jpg"
+  },
+  {
+    "id": 6,
+    "nombre": "Cyberpunk Crispy",
+    "descripcion": "Medallón de carne, cebolla crispy caramelizada, salsa barbacoa ahumada y cheddar inject.",
+    "precio": 4800,
+    "imagen": "./assets/img/cyberpunkcrispy.jpg"
+  },
+  {
+    "id": 7,
+    "nombre": "Papas Fritas",
+    "descripcion": "Papas bastón tradicionales, crujientes por fuera y tiernas por dentro.",
+    "precio": 1800,
+    "imagen": "./assets/img/papasfritas.jpg"
+  },
+  {
+    "id": 8,
+    "nombre": "Papas JAVABURGERS",
+    "descripcion": "Porción grande de papas bañadas en queso cheddar fundido y lluvia de panceta crocante.",
+    "precio": 2500,
+    "imagen": "./assets/img/papascheddar.jpg"
+  },
+  {
+    "id": 9,
+    "nombre": "Coca-Cola",
+    "descripcion": "Gaseosa línea Coca-Cola en lata de 354ml, servida bien fría.",
+    "precio": 1000,
+    "imagen": "./assets/img/cocacola.jpg"
+  },
+  {
+    "id": 10,
+    "nombre": "Sprite",
+    "descripcion": "Gaseosa línea Sprite sabor limón en lata de 354ml, bien fría.",
+    "precio": 1000,
+    "imagen": "./assets/img/sprite.jpg"
+  },
+  {
+    "id": 11,
+    "nombre": "Agua Sin Gas",
+    "descripcion": "Agua mineral pura de manantial en botella de 500ml.",
+    "precio": 800,
+    "imagen": "./assets/img/aguasingas.jpg"
+  },
+  {
+    "id": 12,
+    "nombre": "Agua Con Gas",
+    "descripcion": "Agua mineral con gas refrescante en botella de 500ml.",
+    "precio": 800,
+    "imagen": "./assets/img/aguacongas.jpg"
+  }
+]
