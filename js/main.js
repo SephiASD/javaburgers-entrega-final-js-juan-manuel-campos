@@ -113,8 +113,14 @@ function mostrarFormularioCheckoutHTML() {
             </div>
 
             <div class="form-control">
-                <label for="checkout-direccion">Dirección de Envío:</label>
-                <input type="text" id="checkout-direccion" placeholder="Ej: Av. de Mayo 1234, CABA" required>
+                <label for="checkout-localidad">Localidad / Barrio:</label>
+                <input type="text" id="checkout-localidad" placeholder="Ej: Palermo / Ramos Mejía" required>
+                <span class="error-input" id="error-localidad"></span>
+            </div>
+
+            <div class="form-control">
+                <label for="checkout-direccion">Dirección de Envío (Calle y Altura):</label>
+                <input type="text" id="checkout-direccion" placeholder="Ej: Av. de Mayo 1234" required>
             </div>
 
             <div class="form-control">
@@ -188,19 +194,30 @@ function alternarCamposDePago(metodo) {
 function validarDatosFormulario() {
     const nombre = document.getElementById("checkout-nombre").value.trim();
     const telefono = document.getElementById("checkout-telefono").value.trim();
+    const localidad = document.getElementById("checkout-localidad").value.trim();
     const metodoPago = document.getElementById("checkout-pago").value;
     
     const errorNombre = document.getElementById("error-nombre");
     const errorTelefono = document.getElementById("error-telefono");
+    const errorLocalidad = document.getElementById("error-localidad");
     
     let esValido = true;
 
-    const regexLetras = /^[a-zA-ZáéíóúÁÉÍÓÚñÑ\s]+$/;
-    if (!regexLetras.test(nombre)) {
+    const regexLetras = /^[a-zA-ZáéíóúÁÉÍÓÚñÑ\s\d\.\-]+$/; // Permite letras y variantes para nombres/localidades
+    const regexSoloLetras = /^[a-zA-ZáéíóúÁÉÍÓÚñÑ\s]+$/;
+
+    if (!regexSoloLetras.test(nombre)) {
         errorNombre.innerText = "❌ El nombre completo no puede contener números ni símbolos.";
         esValido = false;
     } else {
         errorNombre.innerText = "";
+    }
+
+    if (!regexLetras.test(localidad)) {
+        errorLocalidad.innerText = "❌ Ingrese una localidad válida.";
+        esValido = false;
+    } else {
+        errorLocalidad.innerText = "";
     }
 
     const regexNumeros = /^[0-9]{8,15}$/;
@@ -266,6 +283,7 @@ function generarContenidoRecibo(orden) {
             <hr style="border: 0; border-top: 1px dashed #3a4263; margin: 10px 0;">
             <p style="margin-bottom: 4px;"><strong>Cliente:</strong> ${orden.cliente.nombre}</p>
             <p style="margin-bottom: 4px;"><strong>📞 Teléfono:</strong> ${orden.cliente.telefono}</p>
+            <p style="margin-bottom: 4px;"><strong>🏙️ Localidad:</strong> ${orden.cliente.localidad}</p>
             <p style="margin-bottom: 4px;"><strong>📍 Envío:</strong> ${orden.cliente.direccion}</p>
             <p style="margin-bottom: 12px;"><strong>💳 Pago:</strong> ${orden.cliente.pago}</p>
             
@@ -284,6 +302,7 @@ function generarContenidoRecibo(orden) {
 function procesarOrdenDeCompra() {
     const nombreCliente = document.getElementById("checkout-nombre").value;
     const telefonoCliente = document.getElementById("checkout-telefono").value;
+    const localidadCliente = document.getElementById("checkout-localidad").value;
     const direccionCliente = document.getElementById("checkout-direccion").value;
     const metodoPagoCliente = document.getElementById("checkout-pago").value;
 
@@ -302,6 +321,7 @@ function procesarOrdenDeCompra() {
         cliente: {
             nombre: nombreCliente,
             telefono: telefonoCliente,
+            localidad: localidadCliente,
             direccion: direccionCliente,
             pago: detallePagoTexto
         },
@@ -348,6 +368,7 @@ function mostrarHistorialOrdenesHTML() {
                 <span style="font-size: 0.75rem; color: var(--text-muted);">${orden.fecha}</span>
             </div>
             <p><strong>Cliente:</strong> ${orden.cliente.nombre}</p>
+            <p style="font-size: 0.85rem; color: var(--text-muted); margin-top: 2px;"><strong>Ubicación:</strong> ${orden.cliente.localidad} - ${orden.cliente.direccion}</p>
             <div class="ticket-item-linea" style="font-weight: bold; color: var(--accent-color); margin-top: 5px;">
                 <span>Total:</span>
                 <span>$${orden.total}</span>
